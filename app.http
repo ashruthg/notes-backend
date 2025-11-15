@@ -1,0 +1,73 @@
+############################################
+# 1. REGISTER USER
+############################################
+POST http://localhost:3000/register/
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test@gmail.com",
+  "password": "test123"
+}
+
+###
+
+############################################
+# 2. LOGIN USER
+############################################
+POST http://localhost:3000/login/
+Content-Type: application/json
+
+{
+  "email": "test@gmail.com",
+  "password": "test123"
+}
+
+###
+# After login, copy the jwtToken from response
+# Paste it below in Authorization header
+
+############################################
+# 3. GET USER PROFILE (Requires JWT)
+############################################
+GET http://localhost:3000/me/
+Authorization: Bearer 
+
+###
+
+############################################
+# 4. CREATE NOTE
+############################################
+POST http://localhost:3000/notes/
+Content-Type: application/json
+Authorization: Bearer 
+
+{
+  "title": "My First Note",
+  "description": "This is a test note",
+  "category": "Work"
+}
+
+###
+
+############################################
+# 5. GET ALL NOTES
+############################################
+GET http://localhost:3000/notes/
+Authorization: Bearer 
+
+###
+
+############################################
+# 6. GET SINGLE NOTE
+############################################
+GET http://localhost:3000/notes/1/
+Authorization: Bearer 
+
+###
+
+############################################
+# 7. DELETE NOTE
+############################################
+DELETE http://localhost:3000/notes/1/
+Authorization: Bearer 
